@@ -1,0 +1,31 @@
+# ERCOT Grid Sentinel - x86 development image (mock PSDK, GPU optional)
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=C.UTF-8
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake ninja-build git \
+    libzmq3-dev libprotobuf-dev protobuf-compiler \
+    libyaml-cpp-dev libspdlog-dev nlohmann-json3-dev \
+    libgtest-dev libgmock-dev \
+    python3-dev python3-pip python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/grid_sentinel
+
+# Copy and build with mock PSDK
+COPY . .
+RUN mkdir -p build && cd build && \
+    cmake .. \
+        -G Ninja \
+        -DCMAKE_BUILD_TYPE=Debug \
+        -DUSE_MOCK_PSDK=ON \
+        -DBUILD_TESTS=ON \
+    && ninja -j$(nproc) || true
+
+# Install Python dev dependencies
+RUN python3 -m pip install --no-cache-dir --break-system-packages ".[dev]"
+
+# Run Python tests by default
+CMD ["python3", "-m", "pytest", "tests/py/", "-v"]

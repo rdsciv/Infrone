@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  grid-sentinel-dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    volumes:
+      - ../config:/opt/grid_sentinel/config
+      - ../py:/opt/grid_sentinel/py
+      - ../tests:/opt/grid_sentinel/tests
+    environment:
+      - ERCOT_API_KEY=${ERCOT_API_KEY:-}
+      - LOG_LEVEL=debug
+
+  ercot-replay:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    command: python3 tests/simulation/ercot_replay_server.py
+    ports:
+      - "8089:8089"

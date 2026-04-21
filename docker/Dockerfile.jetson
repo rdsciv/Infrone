@@ -1,0 +1,42 @@
+# ERCOT Grid Sentinel - Jetson Orin production image
+# Base: JetPack 6.x with CUDA 12, TensorRT 10, cuDNN 9
+FROM nvcr.io/nvidia/l4t-tensorrt:r36.3.0-aarch64
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=C.UTF-8
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake ninja-build git \
+    libzmq3-dev libprotobuf-dev protobuf-compiler \
+    libyaml-cpp-dev libspdlog-dev nlohmann-json3-dev \
+    python3-dev python3-pip python3-venv \
+    libssl-dev libcurl4-openssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/grid_sentinel
+
+# Copy PSDK library (must be obtained from DJI developer portal)
+COPY third_party/psdk /opt/grid_sentinel/third_party/psdk
+
+# Build C++ components
+COPY CMakeLists.txt cmake/ src/ tests/ config/ ./
+RUN mkdir build && cd build && \
+    cmake .. \
+        -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_CUDA_ARCHITECTURES=87 \
+        -DBUILD_TESTS=OFF \
+    && ninja -j$(nproc)
+
+# Install Python components
+COPY pyproject.toml py/ ./
+RUN python3 -m pip install --no-cache-dir ".[inference]"
+
+# Copy config and models
+COPY config/ /opt/grid_sentinel/config/
+COPY models/ /opt/grid_sentinel/models/
+
+# Runtime
+EXPOSE 1883 8080
+ENTRYPOINT ["/opt/grid_sentinel/build/grid_sentinel"]
+CMD ["config/default.yaml"]

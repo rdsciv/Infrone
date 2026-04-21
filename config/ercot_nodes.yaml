@@ -1,0 +1,56 @@
+# Mapping of inspection corridors to ERCOT settlement points
+# Each corridor defines the transmission line/substation being inspected
+# and the relevant ERCOT nodes for LMP/grid stress context
+
+weather_zone: SOUTH_CENTRAL
+
+corridors:
+  - name: "Temple-Killeen 345kV"
+    settlement_points: ["TEMPLE_RN", "KILLEEN_RN"]
+    gps_bbox:
+      min_lat: 31.05
+      min_lon: -97.45
+      max_lat: 31.15
+      max_lon: -97.30
+    voltage_kv: 345
+    owner: "Oncor"
+
+  - name: "Round Rock Substation"
+    settlement_points: ["RRCK_ALL"]
+    gps_bbox:
+      min_lat: 30.50
+      min_lon: -97.70
+      max_lat: 30.52
+      max_lon: -97.68
+    voltage_kv: 138
+    owner: "Oncor"
+
+  - name: "Georgetown-Jarrell 138kV"
+    settlement_points: ["GTWN_RN", "JAREL_RN"]
+    gps_bbox:
+      min_lat: 30.60
+      min_lon: -97.70
+      max_lat: 30.82
+      max_lon: -97.58
+    voltage_kv: 138
+    owner: "Oncor"
+
+  - name: "San Marcos-New Braunfels 345kV"
+    settlement_points: ["SANMRCOS_RN", "NBFLS_RN"]
+    gps_bbox:
+      min_lat: 29.68
+      min_lon: -98.10
+      max_lat: 29.88
+      max_lon: -97.90
+    voltage_kv: 345
+    owner: "LCRA TSC"
+
+  - name: "Austin South Substation Complex"
+    settlement_points: ["AUSS_RN", "AUS_ALL"]
+    gps_bbox:
+      min_lat: 30.20
+      min_lon: -97.80
+      max_lat: 30.25
+      max_lon: -97.72
+    voltage_kv: 345
+    owner: "Austin Energy"

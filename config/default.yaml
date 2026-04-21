@@ -1,0 +1,38 @@
+log_level: info
+
+thermal:
+  confidence_threshold: 0.7
+  nms_iou_threshold: 0.45
+  input_width: 640
+  input_height: 640
+  engine_path: models/yolov8_thermal.engine
+
+ercot:
+  api_base_url: https://api.ercot.com/api/public-reports
+  api_key: ${ERCOT_API_KEY}
+  normal_poll_interval_sec: 300
+  elevated_poll_interval_sec: 120
+  emergency_poll_interval_sec: 60
+  ordc_elevated_threshold: 0.0
+  ordc_emergency_threshold: 1000.0
+  reserve_emergency_mw: 3000.0
+
+risk_weights:
+  thermal: 0.5
+  grid: 0.3
+  historical: 0.2
+
+orbit:
+  trigger_risk_threshold: 0.6
+  critical_radius_m: 15.0
+  high_radius_m: 25.0
+  moderate_radius_m: 40.0
+  orbit_speed_mps: 3.0
+  min_altitude_agl_m: 20.0
+
+cloud:
+  mqtt_broker_url: ""
+  flighthub_api_url: ""
+  flighthub_api_key: ""
+  device_sn: ""
+  upload_retry_interval_sec: 30

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grid-sentinel"
+version = "0.1.0"
+description = "ERCOT Grid Sentinel - Autonomous adaptive power infrastructure inspection"
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "pyzmq>=25.1",
+    "numpy>=1.26",
+    "Pillow>=10.2",
+    "pyyaml>=6.0",
+    "aiosqlite>=0.19",
+]
+
+[project.optional-dependencies]
+inference = [
+    "tensorrt>=10.0",
+    "tensorrt-llm>=0.9",
+    "torch>=2.2",
+    "transformers>=4.38",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+    "ruff>=0.3",
+    "mypy>=1.8",
+    "respx>=0.20",
+]
+
+[tool.setuptools.packages.find]
+where = ["py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/py"]
+asyncio_mode = "auto"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true

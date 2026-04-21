@@ -1,0 +1,33 @@
+# Thermal anomaly class severity weights (0-1 scale)
+anomaly_class_weights:
+  hotspot: 0.7
+  damaged_insulator: 0.9
+  oil_leak: 0.85
+  vegetation_encroachment: 0.4
+  conductor_sag: 0.75
+  corona_discharge: 0.8
+
+# Thermal delta severity thresholds (Celsius above ambient)
+thermal_delta:
+  minor: 5.0
+  moderate: 15.0
+  severe: 30.0
+  critical: 50.0
+
+# Grid Stress Index component weights
+grid_stress_index:
+  lmp_weight: 0.4
+  reserve_margin_weight: 0.3
+  ordc_adder_weight: 0.2
+  demand_ratio_weight: 0.1
+
+# Historical prior parameters
+historical_prior:
+  base_failure_rate_per_year:
+    insulator: 0.002
+    conductor: 0.001
+    transformer: 0.003
+    switchgear: 0.0025
+  age_multiplier_per_decade: 1.5
+  previous_anomaly_multiplier: 3.0
+  days_since_inspection_halflife: 365
